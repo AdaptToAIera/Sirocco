@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+qa/balance.json
+qa/convoy.json
+qa/results.json
+*.zip
+.env
+.env.*

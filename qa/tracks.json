@@ -1,0 +1,52 @@
+[
+  {
+    "path": "Soundtrack/01-Copper-Lanterns-Over-Irid.mp3",
+    "level": 1,
+    "kind": "rest"
+  },
+  {
+    "path": "Soundtrack/02-Static-Across-the-Salt.mp3",
+    "level": 1,
+    "kind": "fight"
+  },
+  {
+    "path": "Soundtrack/03-Plucked-Signals-at-Dusk.mp3",
+    "level": 2,
+    "kind": "rest"
+  },
+  {
+    "path": "Soundtrack/04-Echoes-Break-the-Dunes.mp3",
+    "level": 2,
+    "kind": "fight"
+  },
+  {
+    "path": "Soundtrack/05-Crystal-Charge-in-Rain.mp3",
+    "level": 3,
+    "kind": "rest"
+  },
+  {
+    "path": "Soundtrack/06-Thunder-in-the-Sequencer.mp3",
+    "level": 3,
+    "kind": "fight"
+  },
+  {
+    "path": "Soundtrack/07-Fortress-Beneath-Moon-Salt.mp3",
+    "level": 4,
+    "kind": "rest"
+  },
+  {
+    "path": "Soundtrack/08-Metal-Wakes-the-Night.mp3",
+    "level": 4,
+    "kind": "fight"
+  },
+  {
+    "path": "Soundtrack/09-The-Last-Convoy-Dreaming.mp3",
+    "level": 5,
+    "kind": "rest"
+  },
+  {
+    "path": "Soundtrack/10-Water-Rises-With-Us.mp3",
+    "level": 5,
+    "kind": "fight"
+  }
+]

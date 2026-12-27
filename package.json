@@ -1,0 +1,20 @@
+{
+  "name": "sirocco",
+  "version": "1.1.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node qa/nav.js && node qa/sim.js && node qa/claims.js && node qa/controller.cjs && node qa/balance.js && node qa/convoy.js && node qa/workshop.js && node qa/sectors.js && node qa/audio.js && node qa/speakers.js && node qa/war.mjs && node qa/selection.cjs strict && node qa/trigger.cjs && node qa/hud.cjs",
+    "test:planner": "node qa/planner.cjs",
+    "verify": "node scripts/verify.cjs"
+  },
+  "description": "A single-player, browser-based real-time strategy game on the desert world of Irid.",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "jsdom": "29.1.1"
+  }
+}
