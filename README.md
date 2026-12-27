@@ -6,7 +6,7 @@
 
 Use a desktop browser with WebGL 2 and a mouse or trackpad. No installation or sign-in required. [Check graphics and audio](https://adapttoaiera.github.io/Sirocco/kontrola.html) before playing.
 
-[Download v1.1.1 for the web](https://github.com/AdaptToAIera/Sirocco/releases/download/v1.1.1/Sirocco-Web-1.1.1.zip) · [First battle](#your-first-battle) · [Controls](#controls) · [Build from source](#build-from-source) · [How it was made](#how-it-was-made)
+[Download v1.1.1 for the web](https://github.com/AdaptToAIera/Sirocco/releases/download/v1.1.1/Sirocco-Web-1.1.1.zip) · [First battle](#your-first-battle) · [Controls](#controls) · [Build from source](#build-from-source)
 
 ![Sirocco in play. A turbine upgraded to level III powers a growing base on the Irid desert map.](docs/irid.jpg)
 
