@@ -99,16 +99,6 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 
 The release was exercised in the ChatGPT in-app browser on macOS. Automated controller tests use a substitute renderer. Separate runs in Chrome, Safari, Edge and Firefox are still pending. If you report a bug, include the browser, map code, operation, terrain, difficulty and steps to reproduce it.
 
-## How it was made
-
-A player set the direction, played successive builds and flagged issues that automated checks missed. One report changed the win condition of an entire mode. Another exposed a misleading queue that showed a factory’s launcher above a selected training center.
-
-- **Ubuntu** ran Mistral, Qwen and Muse through PI. Mistral became the main model for scoped code, map and interface tasks. The three models also tackled comparable logic, geometry and localization exercises.
-- **MacBook Pro** ran early Qwen experiments, FLUX.2 Klein for artwork and textures, Stable Audio for effects, YuE2 for music and offline system voices for unit responses. Audio was selected, edited and checked before packaging.
-- **ChatGPT / Codex** contributed directly to the early prototype, then managed the local model workflow, reviewed outputs, assembled selected changes, tested the game and prepared the release.
-
-The opponent runs the game’s simulation logic. No generative model runs during a match.
-
 ## Version 1.1.1
 
 Production orders now identify the building that owns them. Selecting a training center shows only saboteurs. Barracks show infantry and tank hunters. A bunker shows its defensive role and firing radius. These changes apply to Long battle in all three interface languages.
