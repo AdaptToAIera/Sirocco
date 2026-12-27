@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Kontrola systému | SIROCCO IRID 1.1.1</title>
+  <script defer src="assets/crews-1.1.1.js"></script>
+  <script src="assets/control.js" defer></script>
+  <style>
+    :root {
+      --bg: #111516;
+      --panel: #191f20;
+      --panel-soft: #151a1b;
+      --line: #303a3b;
+      --text: #e8ece8;
+      --muted: #a4afab;
+      --amber: #e8ad5b;
+      --seafoam: #83c9b5;
+      --bad: #e58b7d;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(131, 201, 181, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(131, 201, 181, 0.035) 1px, transparent 1px),
+        radial-gradient(circle at 80% 0%, rgba(232, 173, 91, 0.08), transparent 34rem);
+      background-size: 32px 32px, 32px 32px, auto;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    .shell {
+      width: min(100% - 32px, 960px);
+      margin: 0 auto;
+      padding: 28px 0 48px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      font-size: clamp(1.15rem, 3vw, 1.5rem);
+      font-weight: 800;
+      letter-spacing: 0.18em;
+    }
+
+    .brand span {
+      color: var(--amber);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+    }
+
+    .home {
+      display: inline-block;
+      padding: 8px 16px;
+      color: var(--seafoam);
+      border: 1px solid var(--seafoam);
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .home:hover,
+    .home:focus-visible {
+      color: var(--bg);
+      background: var(--seafoam);
+    }
+
+    main { padding-top: 42px; }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--amber);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+    }
+
+    .intro {
+      max-width: 720px;
+      margin: 20px 0 28px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .panel {
+      padding: clamp(20px, 4vw, 32px);
+      background: rgba(25, 31, 32, 0.94);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.2);
+    }
+
+    button {
+      min-height: 44px;
+      padding: 10px 18px;
+      border: 1px solid var(--amber);
+      border-radius: 4px;
+      color: #171a19;
+      background: var(--amber);
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    button:hover:not(:disabled),
+    button:focus-visible:not(:disabled) {
+      filter: brightness(1.12);
+    }
+
+    button:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    progress {
+      display: block;
+      width: 100%;
+      height: 10px;
+      margin: 24px 0 12px;
+      overflow: hidden;
+      border: 0;
+      border-radius: 10px;
+      background: #0e1213;
+      accent-color: var(--seafoam);
+    }
+
+    progress::-webkit-progress-bar { background: #0e1213; }
+    progress::-webkit-progress-value { background: var(--seafoam); }
+    progress::-moz-progress-bar { background: var(--seafoam); }
+
+    #status {
+      min-height: 1.6em;
+      margin: 0 0 24px;
+      color: var(--muted);
+    }
+
+    #status.ok { color: var(--seafoam); }
+    #status.bad { color: var(--bad); }
+
+    .results {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px;
+      overflow: hidden;
+      margin: 0;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+    }
+
+    .result {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 16px;
+      background: var(--panel-soft);
+    }
+
+    .result dt {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .result dd {
+      margin: 0;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .result dd.ok { color: var(--seafoam); }
+    .result dd.bad { color: var(--bad); }
+
+    .sound {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+
+    .sound button {
+      color: var(--seafoam);
+      background: transparent;
+      border-color: var(--line);
+    }
+
+    .sound button:hover:not(:disabled),
+    .sound button:focus-visible:not(:disabled) {
+      border-color: var(--seafoam);
+      background: rgba(131, 201, 181, 0.08);
+    }
+
+    .help {
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .help h2 {
+      margin: 0 0 8px;
+      color: var(--text);
+      font-size: 1.1rem;
+    }
+
+    .help p { margin: 8px 0; }
+
+    @media (max-width: 600px) {
+      .shell { width: min(100% - 24px, 960px); padding-top: 18px; }
+      header { align-items: flex-start; }
+      .brand { letter-spacing: 0.1em; }
+      .brand span { display: block; margin-top: 2px; }
+      main { padding-top: 30px; }
+      .results { grid-template-columns: 1fr; }
+      .sound button { flex: 1 1 42%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand">SIROCCO <span>/ IRID 1.1.1</span></div>
+      <a class="home" href="./index.html">Hra</a>
+    </header>
+    <main>
+      <p class="eyebrow">Lokálna kontrola prehliadača</p>
+      <h1>Overte si pripravenosť na hru</h1>
+      <p class="intro">Kliknutím spustíte test v tomto prehliadači. Po kliknutí sa z tejto webovej stránky načíta približne 27 MB. Výsledky sa nikam neodosielajú.</p>
+      <section class="panel" aria-label="Výsledky kontroly">
+        <button id="run" type="button">Spustiť kontrolu</button>
+        <progress id="progress" value="0" max="172"></progress>
+        <p id="status" role="status">Kontrola ešte neprebehla.</p>
+        <dl class="results">
+          <div class="result"><dt>WebGL</dt><dd id="gl">—</dd></div>
+          <div class="result"><dt>Uloženie dát</dt><dd id="storage">—</dd></div>
+          <div class="result"><dt>Generátor máp</dt><dd id="maptest">—</dd></div>
+          <div class="result"><dt>Zvukový výstup</dt><dd id="context">—</dd></div>
+          <div class="result"><dt>Efekty</dt><dd id="fx">—</dd></div>
+          <div class="result"><dt>Hlásenia posádok</dt><dd id="voice">—</dd></div>
+          <div class="result"><dt>Hudba</dt><dd id="music">—</dd></div>
+          <div class="result"><dt>Cesty k súborom</dt><dd id="paths">—</dd></div>
+        </dl>
+        <div class="sound" aria-label="Voliteľná skúška zvuku">
+          <button id="playFx" type="button" disabled>Prehrať efekty</button>
+          <button id="playVoice" type="button" disabled>Prehrať hlas</button>
+          <button id="playMusic" type="button" disabled>Prehrať hudbu</button>
+          <button id="stop" type="button" disabled>Zastaviť</button>
+        </div>
+      </section>
+      <section class="help">
+        <h2>Čo výsledky znamenajú</h2>
+        <p>Zelená znamená úspech a červená chybu. Pri neúspechu skúste iný prehliadač alebo zapnite hardvérové zrýchlenie. Ak zlyhajú cesty k súborom, skontrolujte umiestnenie súborov a spustite kontrolu znova.</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!doctype html><html lang="sk"><head><meta charset="utf-8">
+<title>SIROCCO · Irid · 1.1.1</title><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#152125"><meta name="description" content="SIROCCO je pôvodná sci-fi real-time stratégia v pustatine, kde velíte tankom a pechote, budujete základne a vytvárate vlastné misie."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23152125'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%23ffc365'/%3E%3Cpath d='M5 20h22M5 24h22M8 12h16' stroke='%23152125' stroke-width='2'/%3E%3Cpath d='M4 27 16 13l12 14z' fill='%23152125'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/game-1.1.1.css"></head>
+<body>
+<canvas id="world"></canvas><div id="vignette"></div><canvas id="overlay"></canvas>
+<header>
+ <div id="brand"><svg viewBox="0 0 52 42" width="46"><defs><clipPath id="sun"><circle cx="25" cy="21" r="20"/></clipPath></defs><g fill="#ffc365" clip-path="url(#sun)"><path d="M0 0H50V14H0ZM0 16H50V20H0ZM0 22H50V25H0ZM0 27H50V30H0ZM0 32H50V35H0ZM0 37H50V42H0Z"/><path fill="#152125" d="M-1 35L27 12L49 36L24 42Z"/><path d="M-1 36L26.5 16L21 26L37 39Z"/></g></svg><strong>SIROCCO</strong></div>
+ <div id="res"></div><div id="options"></div>
+</header>
+<section class="panel" id="mission"></section>
+<output id="fps" hidden></output><div id="toast" role="status"></div><div id="pulse"></div>
+<div id="selectbox" hidden></div>
+<section class="panel" id="radar"><div id="maptitle"></div><canvas id="map" width="648" height="468"></canvas></section>
+<div id="hint"></div><section class="panel" id="selection"></section>
+<section class="panel" id="shop"></section>
+<div id="groups" aria-label="Control groups"></div>
+<section id="modal" hidden><div class="panel" id="dialog" role="dialog" aria-modal="true"></div></section>
+<div id="loading"><h1>SIROCCO</h1><progress></progress></div>
+<script defer src="assets/crews-1.1.1.js"></script><script src="assets/game-1.1.1.js" defer></script></body></html>
