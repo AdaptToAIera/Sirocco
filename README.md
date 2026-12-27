@@ -2,6 +2,10 @@
 
 **A single-player, 3D real-time strategy game for the browser.** Harvest azurite on the desert world of Irid, build a second base beyond the dunes and decide when to send your army into the fog.
 
+### [▶ Play now in your browser](https://adapttoaiera.github.io/Sirocco/)
+
+Use a desktop browser with WebGL 2 and a mouse or trackpad. No installation or sign-in required. [Check graphics and audio](https://adapttoaiera.github.io/Sirocco/kontrola.html) before playing.
+
 [Download v1.1.1 for the web](https://github.com/AdaptToAIera/Sirocco/releases/download/v1.1.1/Sirocco-Web-1.1.1.zip) · [First battle](#your-first-battle) · [Controls](#controls) · [Build from source](#build-from-source) · [How it was made](#how-it-was-made)
 
 ![Sirocco in play. A turbine upgraded to level III powers a growing base on the Irid desert map.](docs/irid.jpg)
@@ -91,7 +95,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 | `npm test` | Simulation, campaign, formations, audio, production selection, building upgrades, 324 long-battle configurations and 162 paired production checks |
 | `npm run test:planner` | Generator controls, campaign progression, seeds, retry and restore across three languages |
 | `npm run verify` | SHA-256 comparison of all 35 built files with the unmodified v1.1.1 release. Changes to source or build output can intentionally invalidate this check. |
-| [Browser diagnostics](http://127.0.0.1:8000/kontrola.html) | WebGL, storage, 18 generator checks and decoding of 12 music tracks, 16 effects and 144 voice clips. Run after starting the local server. |
+| [Browser diagnostics](https://adapttoaiera.github.io/Sirocco/kontrola.html) | WebGL, storage, 18 generator checks and decoding of 12 music tracks, 16 effects and 144 voice clips. On a local server, open kontrola.html. |
 
 The release was exercised in the ChatGPT in-app browser on macOS. Automated controller tests use a substitute renderer. Separate runs in Chrome, Safari, Edge and Firefox are still pending. If you report a bug, include the browser, map code, operation, terrain, difficulty and steps to reproduce it.
 
