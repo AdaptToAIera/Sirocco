@@ -1,2 +1,2 @@
 # Sirocco
-Classic RTS game developed by local AI
+Classic RTS game developed with local AI and managed by ChatGPT 6.3 Astra 
