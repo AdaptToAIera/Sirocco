@@ -447,7 +447,7 @@ screen.onpointerdown=e=>{
  try{screen.setPointerCapture(e.pointerId)}catch{}
  touches.set(e.pointerId,e)
  if(touches.size>1){drag=null;gesture=true;$('selectbox').hidden=true;return}
- drag={x:e.clientX,y:e.clientY,last:e}
+ drag={x:e.clientX,y:e.clientY,last:e,button:e.button,pan:false,canPan:e.button===0&&e.pointerType==='mouse'&&!mode&&!e.shiftKey&&!selected.length&&!view.hit(e.clientX,e.clientY)}
 }
 function separation(){const [a,b]=touches.values();return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}
 screen.onpointermove=e=>{
@@ -460,12 +460,21 @@ screen.onpointermove=e=>{
    view.pan((p.clientX-x)*view.size/innerHeight*.5,(p.clientY-y)*view.size/innerHeight*.67);return
  }
  if(!drag||menu||gesture)return
- if(drag.last.button===1||drag.mid){
+ if(drag.pan){
+   view.pan((drag.last.clientX-x)*view.size/innerHeight,(drag.last.clientY-y)*view.size/innerHeight/Math.sin(view.pitch))
+   drag.last=e;return
+ }
+ if(drag.button===1||drag.mid){
    tracking=false;drag.mid=true;view.pan((drag.last.clientX-x)*view.size/innerHeight,(drag.last.clientY-y)*view.size/innerHeight/Math.sin(view.pitch))
    drag.last=e;return
  }
- if(drag.last.button!==0||mode)return
- if(Math.hypot(drag.x-x,drag.y-y)>6){
+ if(drag.button!==0||mode)return
+ if(!drag.pan&&Math.hypot(drag.x-x,drag.y-y)>6){
+   if(drag.canPan){
+     drag.pan=true;tracking=false;$('selectbox').hidden=true
+     view.pan((drag.last.clientX-x)*view.size/innerHeight,(drag.last.clientY-y)*view.size/innerHeight/Math.sin(view.pitch))
+     drag.last=e;return
+   }
    $('selectbox').hidden=false
    Object.assign($('selectbox').style,{left:Math.min(drag.x,x)+'px',top:Math.min(drag.y,y)+'px',width:Math.abs(drag.x-x)+'px',height:Math.abs(drag.y-y)+'px'})
  }
@@ -482,7 +491,7 @@ screen.onpointerup=e=>{
      const {x,y}=view.project(u,.75)
      return (x-a.x)*(x-e.clientX)<=0&&(y-a.y)*(y-e.clientY)<=0
    }),e.shiftKey)
- }else if(!a.mid&&e.button!==1)clickAt(e)
+ }else if(!a.mid&&!a.pan&&e.button!==1)clickAt(e)
 }
 screen.onpointercancel=()=>{touches.clear();gesture=false;drag=null;$('selectbox').hidden=true}
 screen.onlostpointercapture=e=>{if(touches.has(e.pointerId))screen.onpointercancel()}

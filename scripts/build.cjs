@@ -32,14 +32,14 @@ const result=await esbuild.build({
   build.onLoad({filter:/web[\\/]bank\.js$/},()=>({contents:'export const bank = '+JSON.stringify(paths),loader:'js'}))
  }}]
 })
-fs.copyFileSync('web/voice-data.js',path.join(assets,'crews-1.1.1.js'))
+fs.copyFileSync('web/voice-data.js',path.join(assets,'crews-1.1.2.js'))
 const code=result.outputFiles[0].text
-fs.writeFileSync(path.join(assets,'game-1.1.1.js'),code)
-fs.copyFileSync('web/style.css',path.join(assets,'game-1.1.1.css'))
+fs.writeFileSync(path.join(assets,'game-1.1.2.js'),code)
+fs.copyFileSync('web/style.css',path.join(assets,'game-1.1.2.css'))
 fs.copyFileSync('THREE-LICENSE.txt',path.join(out,'THREE-LICENSE.txt'))
 const html=read('web/shell.html')
- .replace('<style>/*STYLE*/</style>','<link rel="stylesheet" href="assets/game-1.1.1.css">')
- .replace('<script>/*CODE*/</script>','<script defer src="assets/crews-1.1.1.js"></script><script src="assets/game-1.1.1.js" defer></script>')
+ .replace('<style>/*STYLE*/</style>','<link rel="stylesheet" href="assets/game-1.1.2.css">')
+ .replace('<script>/*CODE*/</script>','<script defer src="assets/crews-1.1.2.js"></script><script src="assets/game-1.1.2.js" defer></script>')
 fs.writeFileSync(path.join(out,'index.html'),html)
 const fx=Object.fromEntries(Object.entries(paths).filter(([key])=>key!=='score'&&key!=='siege'))
 const music={score:paths.score,siege:paths.siege}
@@ -55,6 +55,6 @@ await esbuild.build({
  define:{__PI_CHECK__:JSON.stringify(check)}
 }).then(result=>fs.writeFileSync(path.join(assets,'control.js'),result.outputFiles[0].text))
 fs.copyFileSync('web/kontrola.html',path.join(out,'kontrola.html'))
-console.log('SIROCCO 1.1.1',Buffer.byteLength(html),'bytes')
+console.log('SIROCCO 1.1.2',Buffer.byteLength(html),'bytes')
 }
 build().catch(error=>{console.error(error);process.exitCode=1})

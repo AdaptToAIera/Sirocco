@@ -67,7 +67,7 @@ const decodeEntry=async(entry)=>{
 };
 
 const checkPaths=async()=>{
-  const paths=['assets/game-1.1.1.js','assets/game-1.1.1.css'];
+  const paths=['assets/game-1.1.2.js','assets/game-1.1.2.css'];
   const results=[];
   for(const path of paths){
     try{
