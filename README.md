@@ -2,15 +2,17 @@
 
 **A single-player, 3D real-time strategy game for the browser.** Harvest azurite on the desert world of Irid, build a second base beyond the dunes and decide when to send your army into the fog.
 
-### [▶ Play now in your browser](https://adapttoaiera.github.io/Sirocco/)
+### [▶ Play online (1.1.2)](https://adapttoaiera.github.io/Sirocco/)
 
 Use a desktop browser with WebGL 2 and a mouse or trackpad. No installation or sign-in required. [Check graphics and audio](https://adapttoaiera.github.io/Sirocco/kontrola.html) before playing.
 
-[Download v1.1.1 for the web](https://github.com/AdaptToAIera/Sirocco/releases/download/v1.1.1/Sirocco-Web-1.1.1.zip) · [First battle](#your-first-battle) · [Controls](#controls) · [Build from source](#build-from-source)
+[Download ZIP (1.1.1)](https://github.com/AdaptToAIera/Sirocco/releases/download/v1.1.1/Sirocco-Web-1.1.1.zip) · [First battle](#your-first-battle) · [Controls](#controls) · [Build from source](#build-from-source)
 
 ![Sirocco in play. A turbine upgraded to level III powers a growing base on the Irid desert map.](docs/irid.jpg)
 
 ## Play locally
+
+The live game and the main branch use 1.1.2. The latest downloadable ZIP is 1.1.1. To run 1.1.2 locally, [build from source](#build-from-source).
 
 1. Download the **web ZIP** above and extract it. Open a terminal in the folder containing `index.html`.
 2. Run `python3 -m http.server 8000 --bind 127.0.0.1`. On Windows with the Python launcher, use `py -m http.server 8000 --bind 127.0.0.1`.
@@ -65,7 +67,7 @@ In Long battle, select a completed building to upgrade it through tiers II and I
 | Move or attack | Right-click the ground or an enemy. **F** starts attack-move, **H** stops units. |
 | Organize | **X** selects combat units. **G** changes formation. |
 | Save a group | **Shift + 1–9**, or click **+** and a number. Recall with **1–9**. Use these alternatives if the system intercepts **Ctrl**. |
-| Camera | **WASD** or middle-drag to pan, scroll to zoom, **Q / E** to rotate, **Space** to return home. |
+| Camera | **WASD** or middle-drag to pan. In 1.1.2 you can also click empty ground to deselect, then left-drag the terrain. Scroll to zoom, **Q / E** to rotate, **Space** to return home. |
 | Build and deploy | **B** for structures, **V** for vehicles, **D** to deploy a selected builder. |
 | Convoy | **C** assign escort, **T** follow tanker, **J** hold or resume, **Z** intercept. |
 | Pause and save | **P** opens the pause menu. Saves stay in this browser under the same site address. |
@@ -77,7 +79,7 @@ The top-bar radio cycles through **AUTO**, **Irid** and five numbered exploratio
 
 ## Build from source
 
-Use Node.js 24 and npm. The tested Three.js r186 modules are vendored with the project.
+Sirocco was developed with local AI. The project includes the Three.js r186 modules. Use Node.js 24 and npm to build it.
 
 ```sh
 git clone https://github.com/AdaptToAIera/Sirocco.git
@@ -94,10 +96,14 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 | --- | --- |
 | `npm test` | Simulation, campaign, formations, audio, production selection, building upgrades, 324 long-battle configurations and 162 paired production checks |
 | `npm run test:planner` | Generator controls, campaign progression, seeds, retry and restore across three languages |
-| `npm run verify` | SHA-256 comparison of all 35 built files with the unmodified v1.1.1 release. Changes to source or build output can intentionally invalidate this check. |
+| `npm run verify` | SHA-256 comparison of all 35 built files against the [1.1.2 reference files](scripts/release-1.1.2.json). Changes to source or build output can intentionally invalidate this check. |
 | [Browser diagnostics](https://adapttoaiera.github.io/Sirocco/kontrola.html) | WebGL, storage, 18 generator checks and decoding of 12 music tracks, 16 effects and 144 voice clips. On a local server, open kontrola.html. |
 
 The release was exercised in the ChatGPT in-app browser on macOS. Automated controller tests use a substitute renderer. Separate runs in Chrome, Safari, Edge and Firefox are still pending. If you report a bug, include the browser, map code, operation, terrain, difficulty and steps to reproduce it.
+
+## Version 1.1.2
+
+The camera now supports left-dragging on empty terrain when nothing is selected. You can still pan with the middle mouse button while keeping your units selected.
 
 ## Version 1.1.1
 
