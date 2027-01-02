@@ -1,6 +1,29 @@
 <!doctype html><html lang="sk"><head><meta charset="utf-8">
 <title>SIROCCO · Irid · 1.1.2</title><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#152125"><meta name="description" content="SIROCCO je pôvodná sci-fi real-time stratégia v pustatine, kde velíte tankom a pechote, budujete základne a vytvárate vlastné misie."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23152125'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%23ffc365'/%3E%3Cpath d='M5 20h22M5 24h22M8 12h16' stroke='%23152125' stroke-width='2'/%3E%3Cpath d='M4 27 16 13l12 14z' fill='%23152125'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/game-1.1.2.css"></head>
+<link rel="stylesheet" href="assets/game-1.1.2.css"><style>/* Leave the battlefield clear after starting a mission. */
+#games{display:none;position:fixed;top:calc(var(--top) + var(--edge));right:calc(var(--edge) + 77px);line-height:1.25;white-space:nowrap;border:1px solid var(--line);border-radius:7px;background:var(--panel);box-shadow:0 4px 20px #0003;overflow:hidden}
+#mission:has([data-cmd=start])~#games{display:flex}
+#games>*{display:grid;align-content:center;position:relative;padding:7px 16px;gap:2px;min-height:44px}
+#games b{font-size:12px;letter-spacing:1.7px}
+#games span{font-size:12px;color:#c0cccf}
+#games [lang]{display:none}
+html:lang(sk) #games [lang=sk],html:lang(cs) #games [lang=cs],html:lang(en) #games [lang=en]{display:block}
+#games [aria-current]{background:#ffad5215;box-shadow:inset 0 -2px var(--accent);color:var(--accent)}
+#games a{color:white;text-decoration:none;padding-right:37px}
+#games a:hover,#games a:focus-visible{color:var(--teal);background:#6fdfdf17;outline:1px solid var(--teal);outline-offset:-1px}
+#games a svg{position:absolute;right:13px;width:14px;align-self:center;fill:none;stroke:var(--teal);stroke-width:1.6}
+@media(max-width:1020px){
+ #games{top:calc(var(--top) + 49px)}
+ #games>*{padding:5px 12px}
+ #games span,#games b{font-size:11px}
+}
+@media(max-width:690px){
+ #games{top:calc(var(--top) + 114px);right:var(--edge);flex-direction:column}
+ #games>*{padding:4px 9px;min-height:39px}
+ #games a{padding-right:26px}
+ #games a svg{right:7px;width:11px}
+}
+</style></head>
 <body>
 <canvas id="world"></canvas><div id="vignette"></div><canvas id="overlay"></canvas>
 <header>
@@ -16,4 +39,14 @@
 <div id="groups" aria-label="Control groups"></div>
 <section id="modal" hidden><div class="panel" id="dialog" role="dialog" aria-modal="true"></div></section>
 <div id="loading"><h1>SIROCCO</h1><progress></progress></div>
-<script defer src="assets/crews-1.1.2.js"></script><script src="assets/game-1.1.2.js" defer></script></body></html>
+<script defer src="assets/crews-1.1.2.js"></script><script src="assets/game-1.1.2.js" defer></script><nav id="games" aria-label="RTS">
+ <div aria-current="page">
+  <b>SIROCCO</b>
+  <span lang="sk">Lokálny model</span><span lang="cs">Lokální model</span><span lang="en">Local model</span>
+ </div>
+ <a href="https://adapttoaiera.github.io/Vesper/" target="_blank" rel="noopener noreferrer">
+  <b>VESPER</b><span>Astra 6.3</span>
+  <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg>
+ </a>
+</nav>
+</body></html>
