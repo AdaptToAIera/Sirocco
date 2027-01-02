@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.cjs",
+    "build:pages": "node scripts/build.cjs --pages",
     "test": "node qa/nav.js && node qa/sim.js && node qa/claims.js && node qa/controller.cjs && node qa/balance.js && node qa/convoy.js && node qa/workshop.js && node qa/sectors.js && node qa/audio.js && node qa/speakers.js && node qa/war.mjs && node qa/selection.cjs strict && node qa/trigger.cjs && node qa/hud.cjs",
     "test:planner": "node qa/planner.cjs",
     "verify": "node scripts/verify.cjs"

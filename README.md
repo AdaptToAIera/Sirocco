@@ -4,6 +4,8 @@
 
 ### [▶ Play online (1.1.2)](https://adapttoaiera.github.io/Sirocco/)
 
+**Two approaches to a desert RTS** · I built **Sirocco** with a **local model** and **[Vesper](https://github.com/AdaptToAIera/Vesper)** with **Astra 6.3**. [Play Vesper](https://adapttoaiera.github.io/Vesper/) to command a fleet, land on islands and research five generations of technology. Vesper is in Slovak and supports touch.
+
 Use a desktop browser with WebGL 2 and a mouse or trackpad. No installation or sign-in required. [Check graphics and audio](https://adapttoaiera.github.io/Sirocco/kontrola.html) before playing.
 
 [Download ZIP (1.1.1)](https://github.com/AdaptToAIera/Sirocco/releases/download/v1.1.1/Sirocco-Web-1.1.1.zip) · [First battle](#your-first-battle) · [Controls](#controls) · [Build from source](#build-from-source)
@@ -100,6 +102,8 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 | [Browser diagnostics](https://adapttoaiera.github.io/Sirocco/kontrola.html) | WebGL, storage, 18 generator checks and decoding of 12 music tracks, 16 effects and 144 voice clips. On a local server, open kontrola.html. |
 
 The release was exercised in the ChatGPT in-app browser on macOS. Automated controller tests use a substitute renderer. Separate runs in Chrome, Safari, Edge and Firefox are still pending. If you report a bug, include the browser, map code, operation, terrain, difficulty and steps to reproduce it.
+
+The hosted game includes a link to Vesper before a mission starts. Run `npm run build:pages` to build this edition. The default `npm run build` keeps the standalone 1.1.2 files unchanged for `npm run verify`.
 
 ## Version 1.1.2
 

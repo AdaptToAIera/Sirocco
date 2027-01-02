@@ -37,9 +37,14 @@ const code=result.outputFiles[0].text
 fs.writeFileSync(path.join(assets,'game-1.1.2.js'),code)
 fs.copyFileSync('web/style.css',path.join(assets,'game-1.1.2.css'))
 fs.copyFileSync('THREE-LICENSE.txt',path.join(out,'THREE-LICENSE.txt'))
-const html=read('web/shell.html')
+let html=read('web/shell.html')
  .replace('<style>/*STYLE*/</style>','<link rel="stylesheet" href="assets/game-1.1.2.css">')
  .replace('<script>/*CODE*/</script>','<script defer src="assets/crews-1.1.2.js"></script><script src="assets/game-1.1.2.js" defer></script>')
+// Only the hosted edition links to the companion game. Keep the offline release reproducible.
+if(process.argv.includes('--pages')){
+ html=html.replace('</head>',()=>'<style>'+read('web/games.css')+'</style></head>')
+          .replace('</body>',()=>read('web/games.html')+'</body>')
+}
 fs.writeFileSync(path.join(out,'index.html'),html)
 const fx=Object.fromEntries(Object.entries(paths).filter(([key])=>key!=='score'&&key!=='siege'))
 const music={score:paths.score,siege:paths.siege}
